@@ -1,266 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trending with MUNAAF</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade With Vikas
+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    body {
+      background: radial-gradient(circle at 85% 20%, rgba(15, 76, 92, 0.35), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(15, 76, 92, 0.25), transparent 45%),
+                  #0d1114;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+    }
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+    .container {
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-body{
-background:#050816;
-color:#fff;
-overflow-x:hidden;
-}
+    /* Top Brand Title */
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+      color: #f3f4f6;
+      margin-bottom: 24px;
+    }
 
-.hero{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:40px 8%;
-position:relative;
-background:
-radial-gradient(circle at top right,#00ff9d20,transparent 35%),
-radial-gradient(circle at bottom left,#3b82f620,transparent 35%),
-#050816;
-}
+    /* Circular Profile Image with Cyan Glow Ring */
+    .profile-ring {
+      width: 185px;
+      height: 185px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #17b6c7, #0c5d69);
+      box-shadow: 0 0 28px rgba(23, 182, 199, 0.35);
+      margin-bottom: 26px;
+    }
 
-.hero::before{
-content:'';
-position:absolute;
-width:350px;
-height:350px;
-background:#00ff9d;
-filter:blur(180px);
-opacity:.15;
-top:-80px;
-right:-100px;
-}
+    .profile-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
 
-.hero-content{
-max-width:1200px;
-width:100%;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:60px;
-align-items:center;
-}
+    /* Top Subheading */
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: 0.8px;
+      font-weight: 400;
+      color: #e5e7eb;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
 
-.badge{
-display:inline-block;
-padding:10px 18px;
-background:rgba(255,255,255,.08);
-border:1px solid rgba(255,255,255,.1);
-backdrop-filter:blur(10px);
-border-radius:50px;
-font-size:14px;
-color:#00ff9d;
-margin-bottom:25px;
-}
+    /* Bold Main Heading */
+    .main-heading {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
 
-h1{
-font-size:64px;
-line-height:1.1;
-margin-bottom:20px;
-}
+    /* Description */
+    .description {
+      font-size: 15px;
+      line-height: 1.45;
+      letter-spacing: 0.6px;
+      font-weight: 400;
+      color: #d1d5db;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      max-width: 390px;
+    }
 
-.highlight{
-background:linear-gradient(90deg,#00ff9d,#38bdf8);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-}
+    /* Single Teal CTA Button with White Border */
+    .telegram-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #157a85 0%, #0e5c66 100%);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 24px;
+      border-radius: 999px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
 
-.hero p{
-font-size:18px;
-line-height:1.8;
-color:#b5bfd1;
-margin-bottom:30px;
-}
+    .telegram-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
 
-.buttons{
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-}
+    .telegram-btn:active {
+      transform: scale(0.98);
+    }
 
-.btn{
-padding:16px 30px;
-border-radius:12px;
-text-decoration:none;
-font-weight:600;
-transition:.3s;
-}
+    /* Bottom Trading Cards Preview */
+    .pairs-preview {
+      width: 100%;
+      max-width: 320px;
+      margin-top: 28px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(20, 27, 33, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
-.primary{
-background:linear-gradient(90deg,#00ff9d,#00d084);
-color:#000;
-}
+    .pair-box {
+      background: rgba(15, 20, 25, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+    }
 
-.secondary{
-border:1px solid rgba(255,255,255,.15);
-background:rgba(255,255,255,.05);
-color:#fff;
-}
+    .pair-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f3f4f6;
+      margin-bottom: 4px;
+    }
 
-.btn:hover{
-transform:translateY(-4px);
-}
+    .pair-tag-sell {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ef4444;
+      letter-spacing: 0.5px;
+    }
 
-.stats{
-display:flex;
-gap:30px;
-margin-top:40px;
-flex-wrap:wrap;
-}
-
-.stat h2{
-color:#00ff9d;
-font-size:32px;
-}
-
-.stat p{
-margin-top:5px;
-font-size:14px;
-color:#a5afc1;
-}
-
-.card{
-background:rgba(255,255,255,.06);
-backdrop-filter:blur(15px);
-border:1px solid rgba(255,255,255,.08);
-padding:30px;
-border-radius:25px;
-box-shadow:0 0 30px rgba(0,255,157,.08);
-}
-
-.card h3{
-margin-bottom:20px;
-color:#00ff9d;
-}
-
-.list{
-display:flex;
-flex-direction:column;
-gap:15px;
-}
-
-.list div{
-padding:15px;
-background:rgba(255,255,255,.04);
-border-radius:12px;
-}
-
-.live{
-margin-top:25px;
-padding:18px;
-background:linear-gradient(90deg,#00ff9d20,#38bdf820);
-border-radius:15px;
-border:1px solid rgba(255,255,255,.08);
-}
-
-@media(max-width:900px){
-.hero-content{
-grid-template-columns:1fr;
-text-align:center;
-}
-
-.buttons{
-justify-content:center;
-}
-
-.stats{
-justify-content:center;
-}
-
-h1{
-font-size:42px;
-}
-}
-</style>
+    .pair-tag-blue {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3b82f6;
+      letter-spacing: 0.5px;
+    }
+  </style>
 </head>
-
 <body>
 
-<section class="hero">
-
-<div class="hero-content">
-
-<div>
-
-<div class="badge">
-🚀 India's Fast Growing Trading Community
+  <div class="container">
+    <!-- Top Title -->
+    <div class="brand-title">Trade With Vikas
 </div>
 
-<h1>
-Trade Smarter With
-<span class="highlight">MUNAAF</span>
+    <!-- Profile Image (Apni photo ka link/file name yahan dalein) -->
+    <div class="profile-ring">
+      <img src="https://i.ibb.co/s96jPkGb/Q-pp3-Cv9e9-Gpcy1-DZo-At-Bs-ZMz-J-1-Ou-KFr-YJHYBT-YLD-D8-S4-P5h-BPa6-9r8l9-FA-OLa-TZe1-Cn-Bx-JUqu-SGNOO5-RNa4.jpg" alt="Learn With Gautam" />
+    </div>
+
+    <!-- Subtitle -->
+    <p class="subtitle">
+      TAKE YOUR TRADING KNOWLEDGE TO THE NEXT LEVEL
+    </p>
+
+    <!-- Main Heading -->
+    <h1 class="main-heading">Trade with Gautam jha 
 </h1>
 
-<p>
-Get daily stock market insights, trending stocks, breakout opportunities,
-swing trading ideas, intraday setups and risk management strategies
-from experienced traders.
-</p>
+    <!-- Description -->
+    <p class="description">
+      DISCOVER TRADING CONCEPTS, UNDERSTAND MARKET TRENDS, AND EXPAND YOUR KNOWLEDGE OF TECHNICAL ANALYSIS.
+    </p>
 
-<div class="buttons">
-<a href="https://t.me/+guLvlUgEjtNmZTQ1" class="btn primary">
-Join Telegram
-</a>
-</div>
+    <!-- Single Telegram Button (Apna Telegram link href mein dalein) -->
+    <a href="https://t.me/+xMVjCAPfx344OGRl" target="_blank" rel="noopener noreferrer" class="telegram-btn">
+      JOIN OUR TELEGRAM CHANNEL
+    </a>
 
-<div class="stats">
-
-<div class="stat">
-<h2>10K+</h2>
-<p>Active Traders</p>
-</div>
-
-<div class="stat">
-<h2>500+</h2>
-<p>Market Updates</p>
-</div>
-
-<div class="stat">
-<h2>95%</h2>
-<p>Community Satisfaction</p>
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h3>📈 What You'll Get</h3>
-
-<div class="list">
-<div>🔥 Trending Stocks Daily</div>
-<div>📊 Technical Analysis</div>
-<div>💰 Swing Trading Ideas</div>
-<div>⚡ Intraday Setups</div>
-<div>🛡️ Risk Management</div>
-<div>🎯 Trading Psychology</div>
-</div>
-
-<div class="live">
-<b>LIVE MARKET EDGE</b><br>
-Daily actionable insights delivered directly to our community.
-</div>
-
-</div>
-
-</div>
-
-</section>
-
+    <!-- Bottom Pairs Box (Agar nahi chahiye toh is div ko hata sakte hain) -->
+    <div class="pairs-preview">
+      <div class="pair-box">
+        <div class="pair-title">BTC/USD</div>
+        <div class="pair-tag-sell">1SELL</div>
+      </div>
+      <div class="pair-box">
+        <div class="pair-title">ETH/USD</div>
+        <div class="pair-tag-blue">1SELL2</div>
+      </div>
+    </div>
+  </div>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1728836065532901');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1728836065532901&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </body>
 </html>
